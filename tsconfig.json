@@ -1,0 +1,14 @@
+{
+    "extends": "@optnet/core/tsconfig.base.json",
+    "include": [
+        "src/**/*"
+    ],
+    "compilerOptions": {
+        "rootDir": "src",
+        "outDir": "dist",
+        "paths": {
+            "@/*": ["./src/*"]
+        },
+        "removeComments": true
+    }
+}

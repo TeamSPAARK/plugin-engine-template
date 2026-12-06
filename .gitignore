@@ -11,6 +11,11 @@ docker-compose.prod.yml
 .astro/
 *.code-workspace
 
+# build outputs
+**/build/
+**/dist/
+**/bin/
+
 ### Vim
 # Swap
 [._]*.s[a-v][a-z]

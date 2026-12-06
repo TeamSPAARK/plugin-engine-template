@@ -1,0 +1,41 @@
+{
+    "name": "@optnet/plugin-engine-template",
+    "repository": {
+        "url": "https://github.com/TeamSpaark/plugin-engine-template"
+    },
+    "author": "SPAARK",
+    "license": "AGPL-3.0-only",
+    "version": "0.0.0",
+    "private": true,
+    "optnet": {
+        "pluginType": "engine",
+        "pluginVersion": 0,
+        "targets": [
+            "distributor",
+            "runner"
+        ]
+    },
+    "exports": {
+        "./distributor": "./build/distributor/index.js",
+        "./runner": "./build/runner/index.js"
+    },
+    "scripts": {
+        "build": "tsc"
+    },
+    "peerDependencies": {
+        "@optnet/core": "*",
+        "@optnet/types": "*"
+    },
+    "peerDependenciesMeta": {
+        "@optnet/core": {
+            "optional": true
+        },
+        "@optnet/types": {
+            "optional": true
+        }
+    },
+    "devDependencies": {
+        "@types/node": "^26.6.11",
+        "typescript": "^7.0.2"
+    }
+}
