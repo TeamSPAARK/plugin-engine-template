@@ -7,9 +7,11 @@ Styles must be scoped. Plugins render into the portal's own DOM, so unscoped rul
 apply to the entire portal, not just this component.
 -->
 <style scoped>
-/* placeholder rule to show that scoped CSS loads, replace as needed */
 .hello {
-    background-color: navy;
+    /* generally widgets will have an 8px radius */
+    padding: 8px;
+    border-radius: 8px;
+    background-color: #333;
     color: red;
 }
 </style>

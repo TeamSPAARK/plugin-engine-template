@@ -14,6 +14,8 @@ const apiFetch = inject(portalContextKey)!.apiFetch;
 
 const res = ref<APIResponse<string> | null>(null);
 async function doThing() {
+    // this fetch will go to /api/plugin/plugin-engine-template/thing
+    // where the distributor plugin will accept it and respond with your username
     res.value = await apiFetch({
         method: 'GET',
         path: 'thing',
@@ -31,6 +33,12 @@ async function doThing() {
             {{ res.code }} {{ res.body }}
         </span>
     </div>
+    <div class="exampleWidget">
+        <!-- The declared widget tile size is 2x1, and the shim provides a subgrid -->
+        <!-- multiple widget tiles in one widget are allowed! -->
+        Second widget???
+        <a href="https://discord.com/vanityurl/dotcom/steakpants/flour/flower/index11.html" target="_blank">Woah!</a>
+    </div>
 </template>
 
 <style scoped>
@@ -39,7 +47,7 @@ async function doThing() {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    border-radius: 5%;
+    border-radius: 8px;
     background-color: #333;
 }
 </style>

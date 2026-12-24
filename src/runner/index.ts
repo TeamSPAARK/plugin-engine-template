@@ -14,10 +14,20 @@ class TemplateEnginePlugin extends RunnerPlugin.Engine {
     }
 
     declaredConfiguration(): RunnerPlugin.EngineConfig {
-        throw new Error('Method not implemented.');
+        /*
+        These configuration hints are used by the runner to negotiate batch sizes and watchdog
+        timeouts. The multiplier is on top of the runner's configured concurrency, which defaults
+        to a value based on the number of CPUs the device has.
+        */
+        return {
+            concurrencyMultiplier: 1,
+            matchTimeout: 1000
+        };
     }
 
     runBatch(batch: BatchWork, options: RunnerPlugin.BatchOptions): Promise<RunnerPlugin.MatchResult>[] {
+        batch; // eslint moment
+        options;
         throw new Error('Method not implemented.');
     }
 

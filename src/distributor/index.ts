@@ -1,7 +1,7 @@
 import DistributorPlugin from '@optnet/core/plugin-distributor';
 
 /**
- * Example engine plugin! This plugin declares some plugin entrypoints and an endpoint
+ * Example engine plugin! This plugin declares some portal entrypoints and an endpoint
  * that is called by the example widget in the portal end.
  */
 class TemplateEnginePlugin extends DistributorPlugin.Engine {
@@ -43,12 +43,13 @@ class TemplateEnginePlugin extends DistributorPlugin.Engine {
                 type: 'widget',
                 file: 'widget.js',
                 assetDir: 'build/portal',
-                size: [1, 1],
+                size: [2, 1],
                 section: 'top',
                 // even decimals are allowed
                 priority: 10.5
             },
             {
+                // this will go on the submission page as an engine page plugin
                 type: 'page',
                 file: 'page.js',
                 assetDir: 'build/portal'
@@ -56,17 +57,33 @@ class TemplateEnginePlugin extends DistributorPlugin.Engine {
         ];
     }
 
+    /*
+    These checkers simply return the data raw without checking them. In a real
+    implementation, there would be some sort of verification that the files are real
+    by extracting them to a temporary directory.
+    */
+
     async checkBotFormat(name: string, file: Buffer): Promise<Buffer> {
-        throw new Error('Method not implemented.');
+        this.logger.warn(`Passthrough bot of ${name}`);
+        return file;
     }
     async checkMapFormat(name: string, file: Buffer): Promise<Buffer> {
-        throw new Error('Method not implemented.');
+        this.logger.warn(`Passthrough map of ${name}`);
+        return file;
     }
     async buildTaskData(testBot: Buffer, benchmarkBots: Buffer[], data: unknown): Promise<Buffer> {
-        throw new Error('Method not implemented.');
+        this.logger.warn(`Passthrough task data`);
+        testBot; // just in case eslint yells at you
+        benchmarkBots;
+        return Buffer.from(JSON.stringify(data));
     }
 
     async cleanup(): Promise<void> {
+        /*
+        Nothing to clean up! For real implementations, use this space to finish up outstanding
+        work, remove temp files, and wind down operations. Expect this to fire soon after
+        the AbortSignal provided in the plugin context is aborted.
+        */
     }
 }
 
