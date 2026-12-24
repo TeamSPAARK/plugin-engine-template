@@ -1,0 +1,9 @@
+{
+    "extends": "@optnet/core/tsconfig.base.json",
+    "include": [
+        "vite.config.ts"
+    ],
+    "compilerOptions": {
+        "composite": true
+    }
+}

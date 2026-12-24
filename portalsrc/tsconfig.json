@@ -1,0 +1,27 @@
+{
+    /*
+    Type checking for the portal source set, separate from the backend config in the
+    repository root. Portal code runs in the browser and is bundled by Vite, so it uses
+    DOM types and bundler resolution instead of Node's. Vite does the build; vue-tsc only
+    type checks (noEmit), since Vite itself never reports type errors.
+    */
+    "extends": "@optnet/core/tsconfig.base.json",
+    "include": [
+        "./**/*",
+        "./**/*.vue"
+    ],
+    "compilerOptions": {
+        "module": "esnext",
+        "moduleResolution": "bundler",
+        "lib": [
+            "ES2025",
+            "DOM"
+        ],
+        "types": [
+            "@optnet/types"
+        ],
+        "noEmit": true,
+        /* Some @optnet/core declarations reference Node types, which are excluded here. */
+        "skipLibCheck": true
+    }
+}

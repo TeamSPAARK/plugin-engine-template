@@ -1,4 +1,5 @@
 src/
+portalsrc/
 .gitignore
 .gitattributes
 tsconfig.json

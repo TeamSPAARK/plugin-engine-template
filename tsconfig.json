@@ -5,10 +5,15 @@
     ],
     "compilerOptions": {
         "rootDir": "src",
-        "outDir": "dist",
+        "outDir": "build",
         "paths": {
             "@/*": ["./src/*"]
         },
         "removeComments": true
-    }
+    },
+    "references": [
+        {
+            "path": "./tsconfig.vite.json"
+        }
+    ]
 }

@@ -1,1 +1,79 @@
-export const test = 1;
+import DistributorPlugin from '@optnet/core/plugin-distributor';
+
+/**
+ * Example engine plugin! This plugin declares some plugin entrypoints and an endpoint
+ * that is called by the example widget in the portal end.
+ */
+class TemplateEnginePlugin extends DistributorPlugin.Engine {
+    constructor(ctx: DistributorPlugin.Context) {
+        super(ctx);
+
+        // any plugin apis are subject to default ratelimiters
+        this.buildEndpoints(ctx.express);
+    }
+
+    private buildEndpoints(api: DistributorPlugin.Context['express']) {
+        const { router, getSession } = api;
+
+        router.get('/thing', (req, res) => {
+            this.logger.info('Thing button pressed!');
+            res.send(getSession(req)?.username);
+        });
+
+        // in this case, no Express types were used, but they're installed as dev deps if needed
+    }
+
+    declaredPortalEntrypoints(): DistributorPlugin.PortalEntrypoint[] {
+        /*
+        Portal plugins are built from their own source set and are declared here.
+        These two (a widget and an engine page) share the same asset directory,
+        so they can share chunks and be built together by the build tool (Vite here).
+         */
+        return [
+            {
+                type: 'widget',
+                file: 'hello.js',
+                assetDir: 'build/portal',
+                size: [1, 1],
+                section: 'top',
+                // this widget will go below the example widget because its priority is lower
+                priority: 0
+            },
+            {
+                type: 'widget',
+                file: 'widget.js',
+                assetDir: 'build/portal',
+                size: [1, 1],
+                section: 'top',
+                // even decimals are allowed
+                priority: 10.5
+            },
+            {
+                type: 'page',
+                file: 'page.js',
+                assetDir: 'build/portal'
+            }
+        ];
+    }
+
+    async checkBotFormat(name: string, file: Buffer): Promise<Buffer> {
+        throw new Error('Method not implemented.');
+    }
+    async checkMapFormat(name: string, file: Buffer): Promise<Buffer> {
+        throw new Error('Method not implemented.');
+    }
+    async buildTaskData(testBot: Buffer, benchmarkBots: Buffer[], data: unknown): Promise<Buffer> {
+        throw new Error('Method not implemented.');
+    }
+
+    async cleanup(): Promise<void> {
+    }
+}
+
+/**
+ * This "init" is the standard entrypoint export and the plugin loader will expect this export.
+ * 
+ * It can be made async if some resources have to initialize first, and the plugin loader will work
+ * on other plugin initialization while it waits.
+ */
+export const init: DistributorPlugin.Factory = (ctx) => new TemplateEnginePlugin(ctx);
