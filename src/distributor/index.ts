@@ -63,15 +63,15 @@ class TemplateEnginePlugin extends DistributorPlugin.Engine {
     by extracting them to a temporary directory.
     */
 
-    async checkBotFormat(name: string, file: Buffer): Promise<Buffer> {
+    async checkBotFormat(name: string, file: Buffer): Promise<Buffer | string> {
         this.logger.warn(`Passthrough bot of ${name}`);
         return file;
     }
-    async checkMapFormat(name: string, file: Buffer): Promise<Buffer> {
+    async checkMapFormat(name: string, file: Buffer): Promise<Buffer | string> {
         this.logger.warn(`Passthrough map of ${name}`);
         return file;
     }
-    async buildTaskData(testBot: Buffer, benchmarkBots: Buffer[], data: unknown): Promise<Buffer> {
+    async buildTaskData(testBot: Buffer, benchmarkBots: Buffer[], data: unknown): Promise<Buffer | string> {
         this.logger.warn(`Passthrough task data`);
         testBot; // just in case eslint yells at you
         benchmarkBots;
