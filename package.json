@@ -4,7 +4,7 @@
         "url": "https://github.com/TeamSpaark/plugin-engine-template"
     },
     "author": "SPAARK",
-    "license": "AGPL-3.0-only",
+    "license": "BSD-2-Clause",
     "version": "0.0.0",
     "private": true,
     "type": "module",

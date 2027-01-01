@@ -8,15 +8,20 @@ class TemplateEnginePlugin extends DistributorPlugin.Engine {
     constructor(ctx: DistributorPlugin.Context) {
         super(ctx);
 
-        // any plugin apis are subject to default ratelimiters
         this.buildEndpoints(ctx.express);
     }
 
     private buildEndpoints(api: DistributorPlugin.Context['express']) {
         const { router, getSession } = api;
 
+        /*
+        Any plugin apis are subject to default api ratelimiters and authentication requirements.
+        There is also no body parsing; use express's bundled body-parser or install your own.
+        */
+
         router.get('/thing', (req, res) => {
             this.logger.info('Thing button pressed!');
+            // you can use getSession() to get the user making the request
             res.send(getSession(req)?.username);
         });
 
