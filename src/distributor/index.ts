@@ -28,7 +28,7 @@ class TemplateEnginePlugin extends DistributorPlugin.Engine {
         // in this case, no Express types were used, but they're installed as dev deps if needed
     }
 
-    declaredPortalEntrypoints(): DistributorPlugin.PortalEntrypoint[] {
+    override declaredPortalEntrypoints(): DistributorPlugin.PortalEntrypoint[] {
         /*
         Portal plugins are built from their own source set and are declared here.
         These two (a widget and an engine page) share the same asset directory,
@@ -57,7 +57,8 @@ class TemplateEnginePlugin extends DistributorPlugin.Engine {
                 // this will go on the submission page as an engine page plugin
                 type: 'page',
                 file: 'page.js',
-                assetDir: 'build/portal'
+                assetDir: 'build/portal',
+                title: 'Example'
             }
         ];
     }
@@ -68,22 +69,22 @@ class TemplateEnginePlugin extends DistributorPlugin.Engine {
     by extracting them to a temporary directory.
     */
 
-    async checkBotFormat(name: string, file: Buffer): Promise<Buffer | string> {
+    override async checkBotFormat(name: string, file: Buffer): Promise<Buffer | string> {
         this.logger.warn(`Passthrough bot of ${name}`);
         return file;
     }
-    async checkMapFormat(name: string, file: Buffer): Promise<Buffer | string> {
+    override async checkMapFormat(name: string, file: Buffer): Promise<Buffer | string> {
         this.logger.warn(`Passthrough map of ${name}`);
         return file;
     }
-    async buildTaskData(testBot: Buffer, benchmarkBots: Buffer[], data: unknown): Promise<Buffer | string> {
+    override async buildTaskData(testBot: Buffer, benchmarkBots: Buffer[], data: unknown): Promise<Buffer | string> {
         this.logger.warn(`Passthrough task data`);
         testBot; // just in case eslint yells at you
         benchmarkBots;
         return Buffer.from(JSON.stringify(data));
     }
 
-    async cleanup(): Promise<void> {
+    override async cleanup(): Promise<void> {
         /*
         Nothing to clean up! For real implementations, use this space to finish up outstanding
         work, remove temp files, and wind down operations. Expect this to fire soon after

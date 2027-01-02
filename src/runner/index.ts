@@ -9,11 +9,11 @@ class TemplateEnginePlugin extends RunnerPlugin.Engine {
         super(ctx);
     }
 
-    isCompatible(id: string, version: string): boolean {
+    override isCompatibleWithServer(id: string, version: string): boolean {
         return id === 'plugin-engine-template' && version === '0.0.0';
     }
 
-    declaredConfiguration(): RunnerPlugin.EngineConfig {
+    override declaredConfiguration(): RunnerPlugin.EngineConfig {
         /*
         These configuration hints are used by the runner to negotiate batch sizes and watchdog
         timeouts. The multiplier is on top of the runner's configured concurrency, which defaults
@@ -25,13 +25,13 @@ class TemplateEnginePlugin extends RunnerPlugin.Engine {
         };
     }
 
-    runBatch(batch: BatchWork, options: RunnerPlugin.BatchOptions): Promise<RunnerPlugin.MatchResult>[] {
+    override runBatch(batch: BatchWork, options: RunnerPlugin.BatchOptions): Promise<RunnerPlugin.MatchResult>[] {
         batch; // eslint moment
         options;
         throw new Error('Method not implemented.');
     }
 
-    async cleanup(): Promise<void> {
+    override async cleanup(): Promise<void> {
     }
 }
 
